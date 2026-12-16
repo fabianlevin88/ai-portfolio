@@ -191,6 +191,25 @@ Se resolvio el conflicto surgido del rebase y queda resulto el problema
 punto 4 y 5 no los puedo ejecutar por que no puedo hacer push a un repositorio remoto desde esa carpeta
 ```
 
+**B5. The leaked secret (thinking exercise).** You pushed a commit that contains a fake API key `sk-fake-123`. Nobody has seen it yet.
+- Write the ordered list of steps you would take, and explain why the order matters.
+- Why is a new commit deleting the key not enough?
+
+Aca dejo la lista de acciones que haria para poder borrar un secreto de un api key que se fue por error en un push al repositorio remoto
+1. Rotar la API key (urgente).
+2. Borrar el commit local para que, a pesar de que la consigna dice que nadie lo vio, no lo pueda ver en el futuro al revisar los logs de commits anteriores.
+3. Borrar el push que se creo en el repositorio remoto.
+4. Borrar el branch que contiene el commit que contiene la API key.
+
+Crear un nuevo commit borrando la API key no es suficiente dibo a que sigue existiendo en la historia de los commits.
+
+**C4.** Look at `.gitignore` in the root. Explain in `ANSWERS.md` what 3 entries do and why they matter for this project.
+node_modules/
+* Contiene las librerias de node que se instalan con npm install para usar en el proyecto.
+.git/
+* Contiene los archivos de git que se generan al clonar el repositorio.
+.idea/
+* Contiene los archivos de la IDE que se usan para desarrollar el proyecto.
 
 
 
